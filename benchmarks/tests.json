@@ -1,0 +1,28 @@
+{
+  "command": "python -m coverage run --source=src,streamlit_app -m unittest discover -s tests -v",
+  "discovered": 17,
+  "passed": 17,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 4.38,
+  "tests": [
+    "test_bad_generation",
+    "test_bad_vector",
+    "test_duplicate_and_multiple_documents",
+    "test_empty_index",
+    "test_invalid_inputs",
+    "test_invalid_pdfs",
+    "test_key_and_provider_failures",
+    "test_legacy_store",
+    "test_per_page_chunks",
+    "test_progress_and_adaptive",
+    "test_qa_prompt_and_citation",
+    "test_restart",
+    "test_routes_and_health",
+    "test_size_limit",
+    "test_structured_generation",
+    "test_ui_navigation",
+    "test_ui_scores_once_per_quiz"
+  ]
+}

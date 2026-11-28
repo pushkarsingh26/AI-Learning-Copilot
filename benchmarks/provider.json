@@ -1,0 +1,132 @@
+[
+  {
+    "case": "answerable",
+    "question": "How long is the Atlas course?",
+    "seconds": 3.7280090999993263,
+    "status": "ok",
+    "output": {
+      "answer": "According to the provided excerpt from \"lesson.pdf (p. 1)\", \"The Atlas course runs for six weeks.\" \n\nTherefore, the Atlas course is six weeks long.",
+      "sources": [
+        "lesson.pdf (p. 1)"
+      ]
+    }
+  },
+  {
+    "case": "unanswerable",
+    "question": "How much is Atlas tuition?",
+    "seconds": 2.433082400006242,
+    "status": "ok",
+    "output": {
+      "answer": "Based on the provided excerpts, there is **insufficient evidence** to determine the tuition cost for the Atlas course. The excerpt only states the duration and final assessment method, but does not mention any pricing information.",
+      "sources": [
+        "lesson.pdf (p. 1)"
+      ]
+    }
+  },
+  {
+    "case": "quiz",
+    "question": "Atlas course",
+    "seconds": 9.660422200002358,
+    "status": "ok",
+    "output": [
+      {
+        "question": "How long does the Atlas course last?",
+        "options": [
+          "Four weeks",
+          "Five weeks",
+          "Six weeks",
+          "Eight weeks"
+        ],
+        "answer": "Six weeks"
+      },
+      {
+        "question": "What form does the final assessment for the Atlas course take?",
+        "options": [
+          "Written essay",
+          "Practical project",
+          "Oral exam",
+          "Multiple-choice test"
+        ],
+        "answer": "Oral exam"
+      },
+      {
+        "question": "According to the provided text, what is a key feature of the Atlas course?",
+        "options": [
+          "It includes a significant written component.",
+          "It culminates in an oral exam.",
+          "It is a short, intensive program.",
+          "It focuses on practical skills."
+        ],
+        "answer": "It culminates in an oral exam."
+      },
+      {
+        "question": "The text states: \"The Atlas course runs for six weeks.\" What does this tell us?",
+        "options": [
+          "The course is flexible in length.",
+          "The course is a quick overview.",
+          "The course has a defined duration.",
+          "The course length is subject to change."
+        ],
+        "answer": "The course has a defined duration."
+      },
+      {
+        "question": "Based on the excerpts, which statement is TRUE?",
+        "options": [
+          "The Atlas course is assessed through a written exam.",
+          "The Atlas course lasts for five weeks.",
+          "The Atlas course includes a final oral exam.",
+          "The Atlas course is primarily project-based."
+        ],
+        "answer": "The Atlas course includes a final oral exam."
+      }
+    ]
+  },
+  {
+    "case": "flashcards",
+    "question": "Atlas course",
+    "seconds": 8.433006299994304,
+    "status": "ok",
+    "output": [
+      {
+        "front": "How long is the Atlas course?",
+        "back": "The Atlas course runs for \"six weeks\"."
+      },
+      {
+        "front": "What is the final assessment for the Atlas course?",
+        "back": "The final assessment is an \"oral exam\"."
+      },
+      {
+        "front": "What type of assessment concludes the Atlas course?",
+        "back": "The Atlas course concludes with an \"oral exam\"."
+      },
+      {
+        "front": "What is the duration of the Atlas course?",
+        "back": "The Atlas course lasts \"six weeks\"."
+      },
+      {
+        "front": "What is the concluding activity of the Atlas course?",
+        "back": "The Atlas course ends with an \"oral exam\"."
+      },
+      {
+        "front": "How is a student's understanding evaluated at the end of the Atlas course?",
+        "back": "A student's understanding is evaluated via an \"oral exam\"."
+      },
+      {
+        "front": "What is the time commitment for the Atlas course?",
+        "back": "The Atlas course requires a commitment of \"six weeks\"."
+      },
+      {
+        "front": "What form does the final evaluation take in the Atlas course?",
+        "back": "The final evaluation is in the form of an \"oral exam\"."
+      },
+      {
+        "front": "Is the Atlas course a short or long course?",
+        "back": "The Atlas course is a relatively short course, running for \"six weeks\"."
+      },
+      {
+        "front": "What is the method used to assess students in the Atlas course?",
+        "back": "Students are assessed through an \"oral exam\"."
+      }
+    ]
+  }
+]

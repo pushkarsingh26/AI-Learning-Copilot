@@ -1,18 +1,26 @@
-import os
-from pydantic_settings import BaseSettings
+from pathlib import Path
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
 
 class Settings(BaseSettings):
-    openrouter_api_key: str = os.getenv("OPENROUTER_API_KEY", "")
-    data_dir: str = os.getenv("DATA_DIR", "data")
-    uploads_dir: str = os.path.join(data_dir, "uploads")
-    faiss_index_dir: str = os.path.join(data_dir, "faiss_index")
-    db_path: str = os.path.join(data_dir, "learning.db")
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    openrouter_api_key: str = Field(default="", repr=False)
+    data_dir: Path = Path("data")
+    max_upload_bytes: int = Field(default=20 * 1024 * 1024, gt=0)
+    max_pdf_pages: int = Field(default=500, gt=0)
+    max_text_chars: int = Field(default=2_000_000, gt=0)
+    weak_threshold: float = Field(default=70, ge=0, le=100)
+    uploads_dir: Path | None = None
+    faiss_index_dir: Path | None = None
+    db_path: Path | None = None
 
-    class Config:
-        env_file = ".env"
+    def model_post_init(self, context):
+        self.uploads_dir = self.uploads_dir or self.data_dir / "uploads"
+        self.faiss_index_dir = self.faiss_index_dir or self.data_dir / "faiss_index"
+        self.db_path = self.db_path or self.data_dir / "learning.db"
+        for directory in (self.uploads_dir, self.faiss_index_dir, self.db_path.parent):
+            directory.mkdir(parents=True, exist_ok=True)
+
 
 settings = Settings()
-
-# Ensure directories exist
-os.makedirs(settings.uploads_dir, exist_ok=True)
-os.makedirs(settings.faiss_index_dir, exist_ok=True)

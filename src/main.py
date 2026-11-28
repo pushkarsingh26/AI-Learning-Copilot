@@ -1,25 +1,17 @@
+import hashlib
+import sqlite3
+import logging
 import os
-from fastapi import FastAPI, UploadFile, File, HTTPException
-from typing import List, Dict, Any
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
-from src.models import (
-    HealthResponse,
-    UploadResponse,
-    AskRequest,
-    AskResponse,
-    QuizRequest,
-    QuizOption,
-    FlashcardRequest,
-    FlashcardResponse,
-    SubmitQuizRequest,
-    ProgressResponse,
-    WeakTopic,
-    AdaptiveQuizResponse
-)
+from fastapi import FastAPI, UploadFile, File, HTTPException, Request
+from fastapi.responses import JSONResponse
+from src import models
 from src.config import settings
-from src.pdf_loader import load_and_split_pdf
+from src.pdf_loader import load_and_split_pdf, fitz
 from src.vector_store import save_to_vector_store
-from src.rag import ask_question
+from src.rag import ask_question, GenerationError
 from src.quiz_generator import generate_quiz
 from src.flashcard_generator import generate_flashcards
 from src.progress import submit_quiz_result, get_progress, get_weak_topics
@@ -27,85 +19,105 @@ from src.adaptive_learning import generate_adaptive_quiz
 
 app = FastAPI(title="AI Learning Copilot")
 
-@app.get("/health", response_model=HealthResponse)
+
+@app.exception_handler(GenerationError)
+async def generation_error(request: Request, exc: GenerationError):
+    return JSONResponse({"detail": str(exc)}, status_code=502)
+
+
+@app.get("/health", response_model=models.HealthResponse)
 def health_check():
     return {"status": "ok"}
 
-@app.post("/upload-pdf", response_model=UploadResponse)
-async def upload_pdf(file: UploadFile = File(...)):
-    if not file.filename.endswith(".pdf"):
-        raise HTTPException(status_code=400, detail="Only PDF files are supported.")
-        
-    file_path = os.path.join(settings.uploads_dir, file.filename)
-    
-    with open(file_path, "wb") as f:
-        content = await file.read()
-        f.write(content)
-        
+
+@app.post("/upload-pdf", response_model=models.UploadResponse)
+def upload_pdf(file: UploadFile = File(...)):
+    name = (file.filename or "").replace("\\", "/").split("/")[-1]
+    if not name.lower().endswith(".pdf"):
+        raise HTTPException(400, "Only PDF files are supported.")
+    digest = hashlib.sha256()
+    size = 0
+    temp = None
     try:
-        documents = load_and_split_pdf(file_path)
+        with NamedTemporaryFile(
+            dir=settings.uploads_dir, delete=False, suffix=".pdf"
+        ) as dest:
+            temp = Path(dest.name)
+            while block := file.file.read(1024 * 1024):
+                size += len(block)
+                if size > settings.max_upload_bytes:
+                    raise HTTPException(413, "PDF exceeds upload limit.")
+                digest.update(block)
+                dest.write(block)
+        try:
+            documents = load_and_split_pdf(str(temp), source=name)
+        except (fitz.FileDataError, ValueError, RuntimeError) as exc:
+            raise HTTPException(
+                400, "PDF is unreadable, encrypted, or exceeds the page or text limit."
+            ) from exc
         if not documents:
-            raise HTTPException(status_code=400, detail="No readable text found in PDF.")
-            
-        save_to_vector_store(documents)
-        
-        return {
-            "message": "PDF processed successfully",
-            "chunks": len(documents)
-        }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error processing PDF: {str(e)}")
+            raise HTTPException(400, "No readable text found in PDF.")
+        for doc in documents:
+            doc.metadata["sha256"] = digest.hexdigest()
+        # Archive first so every committed vector can be rebuilt after a failure.
+        os.replace(temp, settings.uploads_dir / (digest.hexdigest() + ".pdf"))
+        chunks = save_to_vector_store(documents)
+        return {"message": "PDF processed successfully", "chunks": chunks}
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
 
-@app.post("/ask", response_model=AskResponse)
-def ask(request: AskRequest):
-    try:
-        result = ask_question(request.question)
-        return result
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
 
-@app.post("/generate-quiz", response_model=List[QuizOption])
-def quiz(request: QuizRequest):
-    try:
-        quiz_data = generate_quiz(request.topic)
-        return quiz_data
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+@app.exception_handler(sqlite3.DatabaseError)
+async def database_error(request: Request, exc: sqlite3.DatabaseError):
+    logging.getLogger(__name__).error("Storage failure (%s)", type(exc).__name__)
+    return JSONResponse(
+        {"detail": "Storage unavailable. Check the database or restore a backup."},
+        status_code=503,
+    )
 
-@app.post("/generate-flashcards", response_model=List[FlashcardResponse])
-def flashcards(request: FlashcardRequest):
-    try:
-        flashcards_data = generate_flashcards(request.topic)
-        return flashcards_data
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
 
-@app.post("/submit-quiz")
-def submit_quiz(request: SubmitQuizRequest):
-    try:
-        result = submit_quiz_result(request.topic, request.score, request.total)
-        return result
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+@app.exception_handler(ValueError)
+async def invalid_state(request: Request, exc: ValueError):
+    logging.getLogger(__name__).warning("Unavailable study or index state")
+    return JSONResponse(
+        {
+            "detail": "Index unavailable. For a legacy index, set FAISS_INDEX_DIR to a fresh directory and re-upload the original PDFs."
+        },
+        status_code=409,
+    )
 
-@app.get("/progress", response_model=ProgressResponse)
+
+@app.post("/ask", response_model=models.AskResponse)
+def ask(request: models.AskRequest):
+    return ask_question(request.question)
+
+
+@app.post("/generate-quiz", response_model=list[models.QuizOption])
+def quiz(request: models.QuizRequest):
+    return generate_quiz(request.topic)
+
+
+@app.post("/generate-flashcards", response_model=list[models.FlashcardResponse])
+def flashcards(request: models.QuizRequest):
+    return generate_flashcards(request.topic)
+
+
+@app.post("/submit-quiz", response_model=models.Message)
+def submit_quiz(request: models.SubmitQuizRequest):
+    return submit_quiz_result(request.topic, request.score, request.total)
+
+
+@app.get("/progress", response_model=models.ProgressResponse)
 def progress():
-    try:
-        return get_progress()
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    return get_progress()
 
-@app.get("/weak-topics", response_model=List[WeakTopic])
+
+@app.get("/weak-topics", response_model=list[models.WeakTopic])
 def weak_topics():
-    try:
-        return get_weak_topics()
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    return get_weak_topics()
 
-@app.get("/adaptive-quiz")
+
+@app.get("/adaptive-quiz", response_model=models.AdaptiveQuizResponse | models.Message)
 def adaptive_quiz():
-    try:
-        result = generate_adaptive_quiz()
-        return result
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    return generate_adaptive_quiz()

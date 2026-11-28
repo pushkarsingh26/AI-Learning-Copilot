@@ -1,0 +1,7 @@
+{
+  "model_and_index_ms": 3585.208700009389,
+  "first_query_ms": 28.492299999925308,
+  "second_query_ms": 10.139899997739121,
+  "vectors": 146,
+  "spawn_through_second_query_ms": 7609.021700001904
+}

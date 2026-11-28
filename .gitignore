@@ -3,3 +3,7 @@
 __pycache__/
 faiss_index/
 scratch/
+data/uploads/*.pdf
+!data/uploads/RAG.pdf
+!data/uploads/your_file.pdf
+*.sqlite3

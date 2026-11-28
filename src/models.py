@@ -1,63 +1,86 @@
-from pydantic import BaseModel, Field
-from typing import List, Optional
+from typing import Annotated
+from pydantic import BaseModel, Field, StringConstraints, model_validator
 
-# Health Schema
+Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+InputText = Annotated[Text, Field(max_length=4000)]
+
+
 class HealthResponse(BaseModel):
     status: str
 
-# Upload PDF Schema
+
 class UploadResponse(BaseModel):
     message: str
     chunks: int
 
-# QA Schema
+
 class AskRequest(BaseModel):
-    question: str
+    question: InputText
+
 
 class AskResponse(BaseModel):
     answer: str
-    sources: List[str]
+    sources: list[str]
 
-# Quiz Schema
+
 class QuizRequest(BaseModel):
-    topic: str
+    topic: InputText
+
 
 class QuizOption(BaseModel):
-    question: str
-    options: List[str]
-    answer: str
+    question: Text
+    options: Annotated[list[Text], Field(min_length=4, max_length=4)]
+    answer: Text
 
-# Flashcard Schema
-class FlashcardRequest(BaseModel):
-    topic: str
+    @model_validator(mode="after")
+    def valid_choices(self):
+        if (
+            len({s.casefold() for s in self.options}) != 4
+            or self.answer not in self.options
+        ):
+            raise ValueError(
+                "Four distinct choices and a matching answer are required."
+            )
+        return self
+
 
 class FlashcardResponse(BaseModel):
-    front: str
-    back: str
+    front: Text
+    back: Text
 
-# Submit Quiz Schema
-class SubmitQuizRequest(BaseModel):
-    topic: str
-    score: int
-    total: int
 
-# Progress Schema
+class SubmitQuizRequest(QuizRequest):
+    score: int = Field(ge=0, strict=True)
+    total: int = Field(gt=0, strict=True)
+
+    @model_validator(mode="after")
+    def valid_score(self):
+        if self.score > self.total:
+            raise ValueError("Score exceeds total.")
+        return self
+
+
 class ProgressAttempt(BaseModel):
     topic: str
     score: int
     total: int
     created_at: str
 
+
 class ProgressResponse(BaseModel):
     overall_accuracy: float
-    attempts: List[ProgressAttempt]
+    attempts: list[ProgressAttempt]
 
-# Weak Topics Schema
+
 class WeakTopic(BaseModel):
     topic: str
     accuracy: float
 
-# Adaptive Quiz Schema
+
+class Message(BaseModel):
+    message: str
+
+
 class AdaptiveQuizResponse(BaseModel):
     topic: str
-    quiz: List[QuizOption]
+    quiz: list[QuizOption]

@@ -1,0 +1,699 @@
+{
+  "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.15",
+  "versions": {
+    "torch": "2.10.0",
+    "faiss-cpu": "1.14.2",
+    "sentence-transformers": "5.5.1",
+    "langchain-community": "0.4.2",
+    "PyMuPDF": "1.27.2.3"
+  },
+  "torch_threads": 2,
+  "faiss_threads": 1,
+  "files": [
+    {
+      "name": "your_file.pdf",
+      "sha256": "611429bae1943697fa7110c12e6934e5c35a4e359073e2a81bebdb810a9554e8",
+      "pages": 3,
+      "characters": 1475,
+      "chunks": 3,
+      "processing_ms": 6.619000007049181
+    },
+    {
+      "name": "RAG.pdf",
+      "sha256": "396a0fadeb4cd40f5c8ccc36b73a0815f6cb4d7f6bfa53b6c48c1f9aba7c7e02",
+      "pages": 21,
+      "characters": 109718,
+      "chunks": 143,
+      "processing_ms": 81.67689999390859
+    }
+  ],
+  "mean_chunk_chars": 907.2534246575342,
+  "vectors": 146,
+  "dimension": 384,
+  "index_type": "IndexFlatL2",
+  "build_ms": 8773.540399997728,
+  "retriever_load_ms": 7.7563000086229295,
+  "first_query_ms": 49.843499989947304,
+  "rows": [
+    {
+      "query": "What is machine learning?",
+      "retrieval_ms": 25.258999987272546,
+      "embedding_ms": 23.03869999013841,
+      "search_ms": 0.09349999891128391,
+      "returned": 4
+    },
+    {
+      "query": "Difference between supervised and unsupervised learning",
+      "retrieval_ms": 24.333100009243935,
+      "embedding_ms": 34.38910000841133,
+      "search_ms": 0.08480000542476773,
+      "returned": 4
+    },
+    {
+      "query": "Reinforcement learning reward systems",
+      "retrieval_ms": 25.0168000056874,
+      "embedding_ms": 22.031100001186132,
+      "search_ms": 0.07650000043213367,
+      "returned": 4
+    },
+    {
+      "query": "Examples of customer segmentation",
+      "retrieval_ms": 21.41829999163747,
+      "embedding_ms": 18.205400003353134,
+      "search_ms": 0.08089999028015882,
+      "returned": 4
+    },
+    {
+      "query": "Email spam detection classification",
+      "retrieval_ms": 20.33329999540001,
+      "embedding_ms": 15.498900000238791,
+      "search_ms": 0.07419999747071415,
+      "returned": 4
+    },
+    {
+      "query": "House price prediction regression",
+      "retrieval_ms": 20.547499996609986,
+      "embedding_ms": 19.044200002099387,
+      "search_ms": 0.09600000339560211,
+      "returned": 4
+    },
+    {
+      "query": "Deep learning subset of machine learning",
+      "retrieval_ms": 22.480100000393577,
+      "embedding_ms": 23.097700002836064,
+      "search_ms": 0.19449999672360718,
+      "returned": 4
+    },
+    {
+      "query": "Artificial neural networks multiple layers",
+      "retrieval_ms": 25.11039999080822,
+      "embedding_ms": 15.807899995706975,
+      "search_ms": 0.06220000796020031,
+      "returned": 4
+    },
+    {
+      "query": "Input layer, hidden layer, output layer",
+      "retrieval_ms": 24.694499996257946,
+      "embedding_ms": 18.316200003027916,
+      "search_ms": 0.07170000753831118,
+      "returned": 4
+    },
+    {
+      "query": "Popular deep learning frameworks TensorFlow PyTorch",
+      "retrieval_ms": 22.75499999814201,
+      "embedding_ms": 28.550999995786697,
+      "search_ms": 0.09839999256655574,
+      "returned": 4
+    },
+    {
+      "query": "Natural language processing applications",
+      "retrieval_ms": 19.668900000397116,
+      "embedding_ms": 25.8622999972431,
+      "search_ms": 0.07829999958630651,
+      "returned": 4
+    },
+    {
+      "query": "Generative AI new content creation",
+      "retrieval_ms": 21.212999999988824,
+      "embedding_ms": 12.757200005580671,
+      "search_ms": 0.07439999899361283,
+      "returned": 4
+    },
+    {
+      "query": "Large language models trained on massive datasets",
+      "retrieval_ms": 26.702500006649643,
+      "embedding_ms": 37.53639999195002,
+      "search_ms": 0.08550001075491309,
+      "returned": 4
+    },
+    {
+      "query": "Examples of LLMs like GPT Claude Gemini Llama",
+      "retrieval_ms": 21.98409999255091,
+      "embedding_ms": 16.424100002041087,
+      "search_ms": 0.07840000034775585,
+      "returned": 4
+    },
+    {
+      "query": "Prompt engineering techniques",
+      "retrieval_ms": 18.242099991766736,
+      "embedding_ms": 14.660300003015436,
+      "search_ms": 0.06679999933112413,
+      "returned": 4
+    },
+    {
+      "query": "Retrieval Augmented Generation architecture",
+      "retrieval_ms": 18.029200000455603,
+      "embedding_ms": 22.175999998580664,
+      "search_ms": 0.05989999044686556,
+      "returned": 4
+    },
+    {
+      "query": "Fine-tuning vs retrieval augmented generation",
+      "retrieval_ms": 20.095599989872426,
+      "embedding_ms": 20.836900002905168,
+      "search_ms": 0.055899989092722535,
+      "returned": 4
+    },
+    {
+      "query": "AI agents and micro-learning",
+      "retrieval_ms": 20.629499995266087,
+      "embedding_ms": 15.554300000076182,
+      "search_ms": 0.0712000037310645,
+      "returned": 4
+    },
+    {
+      "query": "Information retrieval combined with language generation",
+      "retrieval_ms": 16.792800000985153,
+      "embedding_ms": 16.908699995838106,
+      "search_ms": 0.13380000018514693,
+      "returned": 4
+    },
+    {
+      "query": "Context-aware responses in RAG",
+      "retrieval_ms": 17.818100008298643,
+      "embedding_ms": 14.804400008870289,
+      "search_ms": 0.07109998841769993,
+      "returned": 4
+    },
+    {
+      "query": "RAG survey paper overview",
+      "retrieval_ms": 21.7246999964118,
+      "embedding_ms": 14.221399993402883,
+      "search_ms": 0.07700000423938036,
+      "returned": 4
+    },
+    {
+      "query": "Retrieval-Augmented Generation for Large Language Models",
+      "retrieval_ms": 17.758799993316643,
+      "embedding_ms": 22.47969999734778,
+      "search_ms": 0.06989999383222312,
+      "returned": 4
+    },
+    {
+      "query": "Na\u00efve RAG vs Advanced RAG",
+      "retrieval_ms": 16.350599995348603,
+      "embedding_ms": 13.385199999902397,
+      "search_ms": 0.07089998689480126,
+      "returned": 4
+    },
+    {
+      "query": "Modular RAG paradigm",
+      "retrieval_ms": 17.936800009920262,
+      "embedding_ms": 17.549900003359653,
+      "search_ms": 0.07999999797903001,
+      "returned": 4
+    },
+    {
+      "query": "Indexing techniques in RAG pipelines",
+      "retrieval_ms": 20.153000004938804,
+      "embedding_ms": 17.967000007047318,
+      "search_ms": 0.07850000110920519,
+      "returned": 4
+    },
+    {
+      "query": "Chunking strategies for semantic search",
+      "retrieval_ms": 17.2725000011269,
+      "embedding_ms": 16.01439999649301,
+      "search_ms": 0.06229999416973442,
+      "returned": 4
+    },
+    {
+      "query": "Embedding models for vector search",
+      "retrieval_ms": 19.434000001638196,
+      "embedding_ms": 16.00499999767635,
+      "search_ms": 0.08880000677891076,
+      "returned": 4
+    },
+    {
+      "query": "Vector database indexing with FAISS",
+      "retrieval_ms": 19.139099997119047,
+      "embedding_ms": 17.866700000013225,
+      "search_ms": 0.3206999972462654,
+      "returned": 4
+    },
+    {
+      "query": "Maximal Marginal Relevance MMR retrieval",
+      "retrieval_ms": 22.936399996979162,
+      "embedding_ms": 15.849999996135011,
+      "search_ms": 0.06649999704677612,
+      "returned": 4
+    },
+    {
+      "query": "Cosine similarity vs Euclidean distance in vector search",
+      "retrieval_ms": 26.098000002093613,
+      "embedding_ms": 18.780600003083237,
+      "search_ms": 0.13100000796839595,
+      "returned": 4
+    },
+    {
+      "query": "Query transformation and query expansion",
+      "retrieval_ms": 16.127499999129213,
+      "embedding_ms": 18.48890000837855,
+      "search_ms": 0.07239999831654131,
+      "returned": 4
+    },
+    {
+      "query": "Pre-retrieval query rewriting",
+      "retrieval_ms": 20.324300014181063,
+      "embedding_ms": 14.965499998652376,
+      "search_ms": 0.06900000153109431,
+      "returned": 4
+    },
+    {
+      "query": "Post-retrieval re-ranking and filtering",
+      "retrieval_ms": 19.54019999539014,
+      "embedding_ms": 15.496500011067837,
+      "search_ms": 0.05609999061562121,
+      "returned": 4
+    },
+    {
+      "query": "Hallucination mitigation with RAG",
+      "retrieval_ms": 19.18479999585543,
+      "embedding_ms": 20.66539999214001,
+      "search_ms": 0.06730000313837081,
+      "returned": 4
+    },
+    {
+      "query": "Context length and lost in the middle problem",
+      "retrieval_ms": 13.500100001692772,
+      "embedding_ms": 10.399600010714494,
+      "search_ms": 0.05360000068321824,
+      "returned": 4
+    },
+    {
+      "query": "Evaluation metrics for retrieval precision and recall",
+      "retrieval_ms": 21.634000004269183,
+      "embedding_ms": 14.142200001515448,
+      "search_ms": 0.05669999518431723,
+      "returned": 4
+    },
+    {
+      "query": "Faithfulness and answer relevance evaluation",
+      "retrieval_ms": 13.638400007039309,
+      "embedding_ms": 10.523400007514283,
+      "search_ms": 0.062399994931183755,
+      "returned": 4
+    },
+    {
+      "query": "Generation quality in RAG systems",
+      "retrieval_ms": 17.678599993814714,
+      "embedding_ms": 12.019699992379174,
+      "search_ms": 0.05319999763742089,
+      "returned": 4
+    },
+    {
+      "query": "Multi-hop reasoning with RAG",
+      "retrieval_ms": 16.816899995319545,
+      "embedding_ms": 14.768299995921552,
+      "search_ms": 0.07390000973828137,
+      "returned": 4
+    },
+    {
+      "query": "Dense retrieval vs sparse retrieval BM25",
+      "retrieval_ms": 19.18879999720957,
+      "embedding_ms": 14.844100005575456,
+      "search_ms": 0.08109999180305749,
+      "returned": 4
+    },
+    {
+      "query": "Hybrid search combining dense and sparse",
+      "retrieval_ms": 18.384199996944517,
+      "embedding_ms": 19.460399998934008,
+      "search_ms": 0.09809999028220773,
+      "returned": 4
+    },
+    {
+      "query": "Self-RAG and adaptive retrieval",
+      "retrieval_ms": 18.394899991108105,
+      "embedding_ms": 12.706299996352755,
+      "search_ms": 0.07300000288523734,
+      "returned": 4
+    },
+    {
+      "query": "Corrective Retrieval Augmented Generation CRAG",
+      "retrieval_ms": 25.086599998758174,
+      "embedding_ms": 17.036699995514937,
+      "search_ms": 0.0670000008540228,
+      "returned": 4
+    },
+    {
+      "query": "Knowledge graph augmented generation",
+      "retrieval_ms": 19.77499999338761,
+      "embedding_ms": 13.631000008899719,
+      "search_ms": 0.053099996875971556,
+      "returned": 4
+    },
+    {
+      "query": "External knowledge base integration",
+      "retrieval_ms": 16.13329999963753,
+      "embedding_ms": 14.313199993921444,
+      "search_ms": 0.06810000922996551,
+      "returned": 4
+    },
+    {
+      "query": "Latency optimization in RAG pipelines",
+      "retrieval_ms": 17.31350000773091,
+      "embedding_ms": 14.531999986502342,
+      "search_ms": 0.08040000102482736,
+      "returned": 4
+    },
+    {
+      "query": "Vector search throughput and scalability",
+      "retrieval_ms": 14.44640000408981,
+      "embedding_ms": 10.725100000854582,
+      "search_ms": 0.059600002714432776,
+      "returned": 4
+    },
+    {
+      "query": "Real-time knowledge updating without retraining",
+      "retrieval_ms": 21.279900000081398,
+      "embedding_ms": 13.840800005709752,
+      "search_ms": 0.05429999146144837,
+      "returned": 4
+    },
+    {
+      "query": "Downstream applications of RAG in healthcare and finance",
+      "retrieval_ms": 13.41369999863673,
+      "embedding_ms": 10.415299999294803,
+      "search_ms": 0.19469999824650586,
+      "returned": 4
+    },
+    {
+      "query": "Future directions of Retrieval-Augmented Generation",
+      "retrieval_ms": 21.311600008630194,
+      "embedding_ms": 13.436199995339848,
+      "search_ms": 0.05149999924469739,
+      "returned": 4
+    }
+  ],
+  "stats": {
+    "retrieval_ms": {
+      "min": 13.41369999863673,
+      "mean": 19.902007999189664,
+      "median": 19.721949996892363,
+      "p95": 25.1921299888636,
+      "max": 26.702500006649643
+    },
+    "embedding_ms": {
+      "min": 10.399600010714494,
+      "mean": 17.440626000170596,
+      "median": 15.92749999690568,
+      "p95": 27.34108499644207,
+      "max": 37.53639999195002
+    },
+    "search_ms": {
+      "min": 0.05149999924469739,
+      "mean": 0.08398199890507385,
+      "median": 0.07270000060088933,
+      "p95": 0.1671849982812999,
+      "max": 0.3206999972462654
+    }
+  },
+  "request_path_first_five_ms": [
+    13.345000013941899,
+    20.544600003631786,
+    14.487299995380454,
+    15.513399994233623,
+    19.528600008925423
+  ],
+  "quality": {
+    "rows": [
+      {
+        "question": "Which type of training uses rewards and penalties?",
+        "method": "similarity",
+        "relevant_chunks": 1,
+        "ranks": [
+          2
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "distinct_pages": 4
+      },
+      {
+        "question": "Which type of training uses rewards and penalties?",
+        "method": "mmr",
+        "relevant_chunks": 1,
+        "ranks": [
+          2
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "distinct_pages": 4
+      },
+      {
+        "question": "How does a training set for identifying spam represent examples?",
+        "method": "similarity",
+        "relevant_chunks": 1,
+        "ranks": [
+          1
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "distinct_pages": 3
+      },
+      {
+        "question": "How does a training set for identifying spam represent examples?",
+        "method": "mmr",
+        "relevant_chunks": 1,
+        "ranks": [
+          1
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "distinct_pages": 4
+      },
+      {
+        "question": "Which three software frameworks are listed for deep learning?",
+        "method": "similarity",
+        "relevant_chunks": 1,
+        "ranks": [
+          1
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "distinct_pages": 4
+      },
+      {
+        "question": "Which three software frameworks are listed for deep learning?",
+        "method": "mmr",
+        "relevant_chunks": 1,
+        "ranks": [
+          1
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "distinct_pages": 4
+      },
+      {
+        "question": "What layers make up the neural network in the introduction?",
+        "method": "similarity",
+        "relevant_chunks": 1,
+        "ranks": [
+          1
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "distinct_pages": 3
+      },
+      {
+        "question": "What layers make up the neural network in the introduction?",
+        "method": "mmr",
+        "relevant_chunks": 1,
+        "ranks": [
+          1
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "distinct_pages": 4
+      },
+      {
+        "question": "Which four language models does the introductory guide name?",
+        "method": "similarity",
+        "relevant_chunks": 1,
+        "ranks": [],
+        "hit": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "distinct_pages": 4
+      },
+      {
+        "question": "Which four language models does the introductory guide name?",
+        "method": "mmr",
+        "relevant_chunks": 1,
+        "ranks": [],
+        "hit": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "distinct_pages": 4
+      },
+      {
+        "question": "What types of content does generative AI create?",
+        "method": "similarity",
+        "relevant_chunks": 1,
+        "ranks": [
+          1
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "distinct_pages": 4
+      },
+      {
+        "question": "What types of content does generative AI create?",
+        "method": "mmr",
+        "relevant_chunks": 1,
+        "ranks": [
+          1
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "distinct_pages": 4
+      },
+      {
+        "question": "Which illustration compares the three retrieval augmented generation paradigms?",
+        "method": "similarity",
+        "relevant_chunks": 1,
+        "ranks": [],
+        "hit": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "distinct_pages": 3
+      },
+      {
+        "question": "Which illustration compares the three retrieval augmented generation paradigms?",
+        "method": "mmr",
+        "relevant_chunks": 1,
+        "ranks": [],
+        "hit": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0,
+        "distinct_pages": 4
+      },
+      {
+        "question": "What does the survey say is the core concept of query transformation?",
+        "method": "similarity",
+        "relevant_chunks": 1,
+        "ranks": [
+          1
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "distinct_pages": 2
+      },
+      {
+        "question": "What does the survey say is the core concept of query transformation?",
+        "method": "mmr",
+        "relevant_chunks": 1,
+        "ranks": [
+          1
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "distinct_pages": 4
+      },
+      {
+        "question": "Where does the survey tabulate downstream tasks and datasets?",
+        "method": "similarity",
+        "relevant_chunks": 1,
+        "ranks": [
+          1
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "distinct_pages": 3
+      },
+      {
+        "question": "Where does the survey tabulate downstream tasks and datasets?",
+        "method": "mmr",
+        "relevant_chunks": 1,
+        "ranks": [
+          1
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "distinct_pages": 4
+      },
+      {
+        "question": "Where are evaluation frameworks compared by targets?",
+        "method": "similarity",
+        "relevant_chunks": 1,
+        "ranks": [
+          3
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "distinct_pages": 4
+      },
+      {
+        "question": "Where are evaluation frameworks compared by targets?",
+        "method": "mmr",
+        "relevant_chunks": 1,
+        "ranks": [
+          2
+        ],
+        "hit": 1.0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "distinct_pages": 4
+      }
+    ],
+    "means": {
+      "similarity": {
+        "hit": 0.8,
+        "precision": 0.2,
+        "recall": 0.8,
+        "reciprocal_rank": 0.6833333333333333,
+        "distinct_pages": 3.4
+      },
+      "mmr": {
+        "hit": 0.8,
+        "precision": 0.2,
+        "recall": 0.8,
+        "reciprocal_rank": 0.7,
+        "distinct_pages": 4
+      }
+    }
+  },
+  "warm_document_embedding_ms": 8284.253700010595,
+  "flat_add_ms": 0.16419999883510172,
+  "norm_range": [
+    0.9999999403953552,
+    1.0000001192092896
+  ]
+}

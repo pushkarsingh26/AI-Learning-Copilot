@@ -24,10 +24,11 @@ RUN pip install --no-cache-dir --upgrade pip && \
 COPY . .
 
 # Ensure data directory exists and has appropriate permissions
-RUN mkdir -p /app/data && chmod -R 777 /app/data
+RUN useradd -m -u 1000 copilot && mkdir -p /app/data && chown copilot:copilot /app/data
+USER copilot
 
 # Expose the default port for Streamlit/Hugging Face Spaces
 EXPOSE 7860
 
-# Command to start both FastAPI backend and Streamlit frontend
-CMD ["sh", "-c", "uvicorn src.main:app --host 127.0.0.1 --port 8080 & streamlit run streamlit_app.py --server.port 7860 --server.address 0.0.0.0"]
+# Streamlit starts the loopback API on the first local session.
+CMD ["streamlit", "run", "streamlit_app.py", "--server.port", "7860", "--server.address", "0.0.0.0"]

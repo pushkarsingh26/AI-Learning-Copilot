@@ -1,0 +1,35 @@
+{
+  "unit": "ms",
+  "vectors": 146,
+  "rows": [
+    {
+      "question": "What is machine learning?",
+      "uncached": 158.86569999565836,
+      "cached": 12.084299989510328
+    },
+    {
+      "question": "Difference between supervised and unsupervised learning",
+      "cached": 13.286499990499578,
+      "uncached": 137.16260000364855
+    },
+    {
+      "question": "Reinforcement learning reward systems",
+      "uncached": 143.01240000349935,
+      "cached": 13.669099993421696
+    },
+    {
+      "question": "Examples of customer segmentation",
+      "cached": 13.909799992688932,
+      "uncached": 136.09210000140592
+    },
+    {
+      "question": "Email spam detection classification",
+      "uncached": 141.6213000047719,
+      "cached": 15.759599991724826
+    }
+  ],
+  "medians": {
+    "cached": 13.669099993421696,
+    "uncached": 141.6213000047719
+  }
+}

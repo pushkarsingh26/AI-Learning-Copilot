@@ -1,0 +1,12 @@
+[
+ ["Which type of training uses rewards and penalties?", "your_file.pdf",1,"Learns through rewards and penalties"],
+ ["How does a training set for identifying spam represent examples?", "your_file.pdf",1,"Uses labeled data"],
+ ["Which three software frameworks are listed for deep learning?", "your_file.pdf",2,"TensorFlow PyTorch Keras"],
+ ["What layers make up the neural network in the introduction?", "your_file.pdf",2,"Hidden Layers"],
+ ["Which four language models does the introductory guide name?", "your_file.pdf",3,"GPT, Claude, Gemini, Llama"],
+ ["What types of content does generative AI create?", "your_file.pdf",3,"text, images, audio, and code"],
+ ["Which illustration compares the three retrieval augmented generation paradigms?", "RAG.pdf",4,"Comparison between the three paradigms"],
+ ["What does the survey say is the core concept of query transformation?", "RAG.pdf",9,"based on a transformed query"],
+ ["Where does the survey tabulate downstream tasks and datasets?", "RAG.pdf",13,"DOWNSTREAM TASKS AND DATASETS"],
+ ["Where are evaluation frameworks compared by targets?", "RAG.pdf",15,"SUMMARY OF EVALUATION FRAMEWORKS"]
+]

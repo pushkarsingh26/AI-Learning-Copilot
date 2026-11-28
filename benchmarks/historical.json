@@ -1,0 +1,365 @@
+{
+  "stats": {
+    "total_queries": 50,
+    "min_ms": 14.04,
+    "mean_ms": 19.76,
+    "median_ms": 19.05,
+    "p90_ms": 24.79,
+    "p95_ms": 26.62,
+    "p99_ms": 27.56,
+    "max_ms": 27.6,
+    "std_ms": 3.57
+  },
+  "records": [
+    {
+      "query_id": 1,
+      "query": "What is machine learning?",
+      "latency_ms": 14.74,
+      "retrieved_chunks": 4,
+      "top_source": "../data/your_file.pdf"
+    },
+    {
+      "query_id": 2,
+      "query": "Difference between supervised and unsupervised learning",
+      "latency_ms": 17.92,
+      "retrieved_chunks": 4,
+      "top_source": "../data/your_file.pdf"
+    },
+    {
+      "query_id": 3,
+      "query": "Reinforcement learning reward systems",
+      "latency_ms": 16.9,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 4,
+      "query": "Examples of customer segmentation",
+      "latency_ms": 14.04,
+      "retrieved_chunks": 4,
+      "top_source": "../data/your_file.pdf"
+    },
+    {
+      "query_id": 5,
+      "query": "Email spam detection classification",
+      "latency_ms": 16.04,
+      "retrieved_chunks": 4,
+      "top_source": "../data/your_file.pdf"
+    },
+    {
+      "query_id": 6,
+      "query": "House price prediction regression",
+      "latency_ms": 15.95,
+      "retrieved_chunks": 4,
+      "top_source": "../data/your_file.pdf"
+    },
+    {
+      "query_id": 7,
+      "query": "Deep learning subset of machine learning",
+      "latency_ms": 18.01,
+      "retrieved_chunks": 4,
+      "top_source": "../data/your_file.pdf"
+    },
+    {
+      "query_id": 8,
+      "query": "Artificial neural networks multiple layers",
+      "latency_ms": 16.89,
+      "retrieved_chunks": 4,
+      "top_source": "../data/your_file.pdf"
+    },
+    {
+      "query_id": 9,
+      "query": "Input layer, hidden layer, output layer",
+      "latency_ms": 19.55,
+      "retrieved_chunks": 4,
+      "top_source": "../data/your_file.pdf"
+    },
+    {
+      "query_id": 10,
+      "query": "Popular deep learning frameworks TensorFlow PyTorch",
+      "latency_ms": 21.05,
+      "retrieved_chunks": 4,
+      "top_source": "../data/your_file.pdf"
+    },
+    {
+      "query_id": 11,
+      "query": "Natural language processing applications",
+      "latency_ms": 15.87,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 12,
+      "query": "Generative AI new content creation",
+      "latency_ms": 17.92,
+      "retrieved_chunks": 4,
+      "top_source": "../data/your_file.pdf"
+    },
+    {
+      "query_id": 13,
+      "query": "Large language models trained on massive datasets",
+      "latency_ms": 22.37,
+      "retrieved_chunks": 4,
+      "top_source": "../data/your_file.pdf"
+    },
+    {
+      "query_id": 14,
+      "query": "Examples of LLMs like GPT Claude Gemini Llama",
+      "latency_ms": 18.55,
+      "retrieved_chunks": 4,
+      "top_source": "../data/your_file.pdf"
+    },
+    {
+      "query_id": 15,
+      "query": "Prompt engineering techniques",
+      "latency_ms": 16.98,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 16,
+      "query": "Retrieval Augmented Generation architecture",
+      "latency_ms": 14.21,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 17,
+      "query": "Fine-tuning vs retrieval augmented generation",
+      "latency_ms": 17.71,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 18,
+      "query": "AI agents and micro-learning",
+      "latency_ms": 16.42,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\your_file.pdf"
+    },
+    {
+      "query_id": 19,
+      "query": "Information retrieval combined with language generation",
+      "latency_ms": 14.76,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 20,
+      "query": "Context-aware responses in RAG",
+      "latency_ms": 16.94,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 21,
+      "query": "RAG survey paper overview",
+      "latency_ms": 18.42,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 22,
+      "query": "Retrieval-Augmented Generation for Large Language Models",
+      "latency_ms": 16.96,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 23,
+      "query": "Na\u00efve RAG vs Advanced RAG",
+      "latency_ms": 20.48,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 24,
+      "query": "Modular RAG paradigm",
+      "latency_ms": 26.51,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 25,
+      "query": "Indexing techniques in RAG pipelines",
+      "latency_ms": 21.0,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 26,
+      "query": "Chunking strategies for semantic search",
+      "latency_ms": 27.51,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 27,
+      "query": "Embedding models for vector search",
+      "latency_ms": 24.74,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 28,
+      "query": "Vector database indexing with FAISS",
+      "latency_ms": 26.71,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 29,
+      "query": "Maximal Marginal Relevance MMR retrieval",
+      "latency_ms": 27.6,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 30,
+      "query": "Cosine similarity vs Euclidean distance in vector search",
+      "latency_ms": 23.5,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 31,
+      "query": "Query transformation and query expansion",
+      "latency_ms": 18.48,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 32,
+      "query": "Pre-retrieval query rewriting",
+      "latency_ms": 17.22,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 33,
+      "query": "Post-retrieval re-ranking and filtering",
+      "latency_ms": 19.38,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 34,
+      "query": "Hallucination mitigation with RAG",
+      "latency_ms": 19.91,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 35,
+      "query": "Context length and lost in the middle problem",
+      "latency_ms": 19.65,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 36,
+      "query": "Evaluation metrics for retrieval precision and recall",
+      "latency_ms": 22.67,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 37,
+      "query": "Faithfulness and answer relevance evaluation",
+      "latency_ms": 22.33,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 38,
+      "query": "Generation quality in RAG systems",
+      "latency_ms": 15.64,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 39,
+      "query": "Multi-hop reasoning with RAG",
+      "latency_ms": 22.59,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 40,
+      "query": "Dense retrieval vs sparse retrieval BM25",
+      "latency_ms": 24.07,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 41,
+      "query": "Hybrid search combining dense and sparse",
+      "latency_ms": 18.6,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 42,
+      "query": "Self-RAG and adaptive retrieval",
+      "latency_ms": 18.72,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 43,
+      "query": "Corrective Retrieval Augmented Generation CRAG",
+      "latency_ms": 21.41,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 44,
+      "query": "Knowledge graph augmented generation",
+      "latency_ms": 17.03,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 45,
+      "query": "External knowledge base integration",
+      "latency_ms": 21.29,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 46,
+      "query": "Latency optimization in RAG pipelines",
+      "latency_ms": 25.29,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 47,
+      "query": "Vector search throughput and scalability",
+      "latency_ms": 20.05,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 48,
+      "query": "Real-time knowledge updating without retraining",
+      "latency_ms": 19.86,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 49,
+      "query": "Downstream applications of RAG in healthcare and finance",
+      "latency_ms": 22.96,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    },
+    {
+      "query_id": 50,
+      "query": "Future directions of Retrieval-Augmented Generation",
+      "latency_ms": 24.61,
+      "retrieved_chunks": 4,
+      "top_source": "data\\uploads\\RAG.pdf"
+    }
+  ]
+}

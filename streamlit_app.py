@@ -7,31 +7,49 @@ import os
 import subprocess
 import time
 import sys
+from threading import Lock
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8080")
 
-# Auto-start FastAPI backend if running on localhost and not already online
-if "127.0.0.1" in API_URL or "localhost" in API_URL:
+@st.cache_resource
+def local_backend_state():
+    return Lock(), {}
+
+
+def local_api_online():
     try:
-        res = requests.get(f"{API_URL}/health", timeout=0.5)
-        backend_online = (res.status_code == 200)
-    except Exception:
-        backend_online = False
+        return requests.get(f"{API_URL}/health", timeout=0.5).ok
+    except requests.RequestException:
+        return False
 
-    if not backend_online:
-        try:
-            subprocess.Popen(
-                [sys.executable, "-m", "uvicorn", "src.main:app", "--host", "127.0.0.1", "--port", "8080"],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL
+
+def ensure_local_api():
+    if local_api_online():
+        return
+    lock, state = local_backend_state()
+    with lock:
+        if local_api_online():
+            return
+        process = state.get("process")
+        if process is None or process.poll() is not None:
+            state["process"] = subprocess.Popen(
+                [sys.executable, "-m", "uvicorn", "src.main:app",
+                 "--host", "127.0.0.1", "--port", "8080"],
             )
-            time.sleep(2.0)  # Give the backend a moment to spin up
-        except Exception as e:
-            print(f"Failed to auto-start backend: {e}")
-
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            if local_api_online() or state["process"].poll() is not None:
+                return
+            time.sleep(0.25)
 
 
 st.set_page_config(page_title="AI Learning Copilot", layout="wide", page_icon="🎓")
+
+if API_URL.rstrip("/") in {"http://127.0.0.1:8080", "http://localhost:8080"}:
+    try:
+        ensure_local_api()
+    except OSError:
+        st.warning("Could not start the local API. Check the backend terminal.")
 
 # -- Navigation --
 st.sidebar.title("🎓 AI Learning Copilot")
@@ -55,7 +73,7 @@ def check_health():
     try:
         res = requests.get(f"{API_URL}/health", timeout=3)
         return res.status_code == 200
-    except:
+    except requests.RequestException:
         return False
 
 # --- Page: Dashboard ---
@@ -117,7 +135,7 @@ elif page == "Upload PDF":
             with st.spinner("Uploading, extracting, chunking, and embedding PDF..."):
                 try:
                     files = {"file": (uploaded_file.name, uploaded_file.getvalue(), "application/pdf")}
-                    response = requests.post(f"{API_URL}/upload-pdf", files=files)
+                    response = requests.post(f"{API_URL}/upload-pdf", files=files, timeout=120)
                     
                     if response.status_code == 200:
                         data = response.json()
@@ -141,7 +159,7 @@ elif page == "Ask Questions":
         if question.strip():
             with st.spinner("Finding answer from documents..."):
                 try:
-                    response = requests.post(f"{API_URL}/ask", json={"question": question.strip()})
+                    response = requests.post(f"{API_URL}/ask", json={"question": question.strip()}, timeout=120)
                     if response.status_code == 200:
                         data = response.json()
                         st.markdown("### Answer")
@@ -170,7 +188,7 @@ elif page == "Generate Quiz":
         if topic.strip():
             with st.spinner(f"Generating quiz for '{topic}'..."):
                 try:
-                    response = requests.post(f"{API_URL}/generate-quiz", json={"topic": topic.strip()})
+                    response = requests.post(f"{API_URL}/generate-quiz", json={"topic": topic.strip()}, timeout=120)
                     if response.status_code == 200:
                         st.session_state['quiz_data'] = response.json()
                         st.session_state['quiz_topic'] = topic.strip()
@@ -196,7 +214,7 @@ elif page == "Generate Quiz":
                 user_answers[i] = st.radio("Select your answer:", q['options'], key=f"q_{i}", index=None)
                 st.markdown("<br>", unsafe_allow_html=True)
                 
-            submitted = st.form_submit_button("Submit Answers")
+            submitted = st.form_submit_button("Submit Answers", disabled=st.session_state.get("quiz_submitted", False))
             
             if submitted:
                 if None in user_answers.values():
@@ -228,17 +246,20 @@ elif page == "Generate Quiz":
                         st.write(f"**Correct Answer:** {q['answer']}")
                     st.write("---")
                         
-            # Submit to backend
-            try:
-                submit_res = requests.post(f"{API_URL}/submit-quiz", json={
-                    "topic": st.session_state['quiz_topic'],
-                    "score": score,
-                    "total": total
-                })
-                if submit_res.status_code == 200:
-                    st.info("Score saved to progress tracker.")
-            except Exception as e:
-                st.error(f"Failed to record score: {e}")
+            if submitted and None not in user_answers.values():
+                # Submit to backend
+                try:
+                    submit_res = requests.post(f"{API_URL}/submit-quiz", json={
+                        "topic": st.session_state['quiz_topic'],
+                        "score": score,
+                        "total": total
+                    }, timeout=10)
+                    submit_res.raise_for_status()
+                    if submit_res.status_code == 200:
+                        st.info("Score saved to progress tracker.")
+                except Exception as e:
+                    st.session_state["quiz_submitted"] = False
+                    st.error(f"Failed to record score: {e}")
 
 # --- Page: Flashcards ---
 elif page == "Flashcards":
@@ -251,7 +272,7 @@ elif page == "Flashcards":
         if topic.strip():
             with st.spinner("Creating flashcards..."):
                 try:
-                    response = requests.post(f"{API_URL}/generate-flashcards", json={"topic": topic.strip()})
+                    response = requests.post(f"{API_URL}/generate-flashcards", json={"topic": topic.strip()}, timeout=120)
                     if response.status_code == 200:
                         cards = response.json()
                         st.success(f"Generated {len(cards)} flashcards!")
@@ -274,7 +295,7 @@ elif page == "Progress Tracking":
     
     with st.spinner("Loading metrics..."):
         try:
-            response = requests.get(f"{API_URL}/progress")
+            response = requests.get(f"{API_URL}/progress", timeout=120)
             if response.status_code == 200:
                 data = response.json()
                 overall = data.get("overall_accuracy", 0.0)
@@ -317,11 +338,11 @@ elif page == "Progress Tracking":
 # --- Page: Weak Topics ---
 elif page == "Weak Topics":
     st.title("🔍 Weak Topics")
-    st.markdown("Review topics where your accuracy is below 70%.")
+    st.markdown("Review topics below the configured accuracy threshold.")
     
     with st.spinner("Analyzing topics..."):
         try:
-            response = requests.get(f"{API_URL}/weak-topics")
+            response = requests.get(f"{API_URL}/weak-topics", timeout=120)
             if response.status_code == 200:
                 topics = response.json()
                 if topics:
@@ -343,7 +364,7 @@ elif page == "Adaptive Learning":
     if st.button("Generate Adaptive Quiz"):
         with st.spinner("Finding weak topics and generating focused quiz..."):
             try:
-                response = requests.get(f"{API_URL}/adaptive-quiz")
+                response = requests.get(f"{API_URL}/adaptive-quiz", timeout=120)
                 if response.status_code == 200:
                     data = response.json()
                     if "message" in data:
@@ -373,7 +394,7 @@ elif page == "Adaptive Learning":
                 user_answers[i] = st.radio("Select answer:", q['options'], key=f"adap_{i}", index=None)
                 st.markdown("<br>", unsafe_allow_html=True)
                 
-            submitted = st.form_submit_button("Submit Adaptive Quiz")
+            submitted = st.form_submit_button("Submit Adaptive Quiz", disabled=st.session_state.get("adaptive_submitted", False))
             
             if submitted:
                 if None in user_answers.values():
@@ -404,13 +425,16 @@ elif page == "Adaptive Learning":
                         st.write(f"**Correct Answer:** {q['answer']}")
                     st.write("---")
 
-            # Submit score to backend
-            try:
-                requests.post(f"{API_URL}/submit-quiz", json={
-                    "topic": topic,
-                    "score": score,
-                    "total": total
-                })
-                st.info("Adaptive score recorded.")
-            except Exception as e:
-                st.error("Failed to record score.")
+            if submitted and None not in user_answers.values():
+                # Submit score to backend
+                try:
+                    submit_res = requests.post(f"{API_URL}/submit-quiz", json={
+                        "topic": topic,
+                        "score": score,
+                        "total": total
+                    }, timeout=10)
+                    submit_res.raise_for_status()
+                    st.info("Adaptive score recorded.")
+                except Exception as e:
+                    st.session_state["adaptive_submitted"] = False
+                    st.error("Failed to record score.")

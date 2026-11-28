@@ -1,0 +1,229 @@
+[
+  {
+    "path": "/health",
+    "status": 200,
+    "seconds": 0.0042575999977998435,
+    "body": {
+      "status": "ok"
+    }
+  },
+  {
+    "path": "/upload-pdf",
+    "status": 200,
+    "seconds": 0.3246925999992527,
+    "body": {
+      "message": "PDF processed successfully",
+      "chunks": 1
+    }
+  },
+  {
+    "path": "/ask",
+    "status": 200,
+    "seconds": 3.6064841999905184,
+    "body": {
+      "answer": "According to the provided excerpt, Atlas meets on **Fridays**. \n\nThe excerpt states: \u201cAtlas is a six-week course. It meets on Fridays.\u201d",
+      "sources": [
+        "atlas.pdf (p. 1)"
+      ]
+    }
+  },
+  {
+    "path": "/generate-quiz",
+    "status": 200,
+    "seconds": 9.495578800007934,
+    "body": [
+      {
+        "question": "According to the provided text, how long is the Atlas course?",
+        "options": [
+          "Four weeks",
+          "Eight weeks",
+          "Six weeks",
+          "Twelve weeks"
+        ],
+        "answer": "Six weeks"
+      },
+      {
+        "question": "What day of the week does the Atlas course take place?",
+        "options": [
+          "Mondays",
+          "Wednesdays",
+          "Fridays",
+          "Sundays"
+        ],
+        "answer": "Fridays"
+      },
+      {
+        "question": "What is the primary subject of study in the Atlas course?",
+        "options": [
+          "Planets",
+          "Stars",
+          "Tides",
+          "Geology"
+        ],
+        "answer": "Tides"
+      },
+      {
+        "question": "The text states, \"The final assessment is oral.\" What form does the final assessment take?",
+        "options": [
+          "A written exam",
+          "A research paper",
+          "An oral presentation",
+          "A practical demonstration"
+        ],
+        "answer": "An oral presentation"
+      },
+      {
+        "question": "How long is each report students are required to submit?",
+        "options": [
+          "Two pages",
+          "Three pages",
+          "One page",
+          "Five pages"
+        ],
+        "answer": "One page"
+      }
+    ]
+  },
+  {
+    "path": "/generate-flashcards",
+    "status": 200,
+    "seconds": 13.025829299993347,
+    "body": [
+      {
+        "front": "What is the duration of the Atlas course?",
+        "back": "\u201cAtlas is a six-week course.\u201d"
+      },
+      {
+        "front": "On what day does the Atlas course meet?",
+        "back": "\u201cIt meets on Fridays.\u201d"
+      },
+      {
+        "front": "What is a key subject of study in Atlas?",
+        "back": "\u201cStudents study tides.\u201d"
+      },
+      {
+        "front": "What form does the final assessment take?",
+        "back": "\u201cThe final assessment is oral.\u201d"
+      },
+      {
+        "front": "How many reports are required for the Atlas course?",
+        "back": "\u201cStudents submit two reports.\u201d"
+      },
+      {
+        "front": "What is the length requirement for each report?",
+        "back": "\u201cEach report is one page.\u201d"
+      },
+      {
+        "front": "Summarize the course length and meeting day.",
+        "back": "\u201cAtlas is a six-week course.\u201d and \u201cIt meets on Fridays.\u201d"
+      },
+      {
+        "front": "What are the components of the final grade?",
+        "back": "\u201cThe final assessment is oral.\u201d and \u201cStudents submit two reports.\u201d"
+      },
+      {
+        "front": "Describe the report requirements.",
+        "back": "\u201cStudents submit two reports.\u201d and \u201cEach report is one page.\u201d"
+      },
+      {
+        "front": "What topics are covered in Atlas?",
+        "back": "\u201cStudents study tides.\u201d"
+      }
+    ]
+  },
+  {
+    "path": "/submit-quiz",
+    "status": 200,
+    "seconds": 0.06094409999786876,
+    "body": {
+      "message": "Result Saved!"
+    }
+  },
+  {
+    "path": "/progress",
+    "status": 200,
+    "seconds": 0.005101500006276183,
+    "body": {
+      "overall_accuracy": 40.0,
+      "attempts": [
+        {
+          "topic": "Atlas",
+          "score": 2,
+          "total": 5,
+          "created_at": "2026-11-28 12:21:48"
+        }
+      ]
+    }
+  },
+  {
+    "path": "/weak-topics",
+    "status": 200,
+    "seconds": 0.0030483000009553507,
+    "body": [
+      {
+        "topic": "Atlas",
+        "accuracy": 40.0
+      }
+    ]
+  },
+  {
+    "path": "/adaptive-quiz",
+    "status": 200,
+    "seconds": 12.017048200010322,
+    "body": {
+      "topic": "Atlas",
+      "quiz": [
+        {
+          "question": "According to the provided text, how long is the Atlas course?",
+          "options": [
+            "Four weeks",
+            "Eight weeks",
+            "Six weeks",
+            "Twelve weeks"
+          ],
+          "answer": "Six weeks"
+        },
+        {
+          "question": "What day of the week does the Atlas course take place?",
+          "options": [
+            "Mondays",
+            "Wednesdays",
+            "Fridays",
+            "Sundays"
+          ],
+          "answer": "Fridays"
+        },
+        {
+          "question": "What is one of the topics students study in Atlas?",
+          "options": [
+            "Volcanoes",
+            "Tides",
+            "Planets",
+            "Mountains"
+          ],
+          "answer": "Tides"
+        },
+        {
+          "question": "The text states, \"The final assessment is oral.\" What type of assessment is used?",
+          "options": [
+            "A written exam",
+            "A presentation",
+            "An oral exam",
+            "A research paper"
+          ],
+          "answer": "An oral exam"
+        },
+        {
+          "question": "How long is each report students submit for Atlas?",
+          "options": [
+            "Two pages",
+            "Three pages",
+            "One page",
+            "Five pages"
+          ],
+          "answer": "One page"
+        }
+      ]
+    }
+  }
+]

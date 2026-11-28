@@ -1,351 +1,153 @@
-<div align="center">
+![AI Learning Copilot](assets/banner.png)
 
-<img src="./assets/banner.png" alt="AI Learning Copilot Banner" width="100%"/>
+# AI Learning Copilot
 
-<br/>
+Students can ask questions about their PDFs, practice with generated questions, and revisit the topic where their recorded accuracy is lowest. The same passages power answers, multiple-choice quizzes and flashcards. SQLite connects one study session to the next.
 
-# 🎓 AI Learning Copilot
+**Verified locally:** nine FastAPI routes returned HTTP 200 in one run with real MiniLM embeddings, FAISS and OpenRouter. On two PDFs totaling 24 pages, the application built 146 vectors. Warm semantic retrieval took **19.72 ms median and 25.19 ms P95** over 50 queries. The live answer request through FastAPI took 3.61 seconds on a separate one-page fixture. [API evidence](benchmarks/api.json) · [Retrieval evidence](benchmarks/current.json) · [Technical audit](TECHNICAL_AUDIT.md) · [Résumé and interview notes](RESUME_VERIFIED.md)
 
-**Your intelligent study partner — powered by RAG, LLMs, and adaptive micro-learning.**
+## How a study session works
 
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.136+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.58+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
-[![LangChain](https://img.shields.io/badge/LangChain-1.3+-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://langchain.com)
-[![OpenRouter](https://img.shields.io/badge/OpenRouter-Gemma_3_27B-6C63FF?style=for-the-badge&logo=google&logoColor=white)](https://openrouter.ai)
-[![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-00BFFF?style=for-the-badge&logo=meta&logoColor=white)](https://github.com/facebookresearch/faiss)
-[![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Streamlit_Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://ai-learning-copilot-vknhansxzzrccw6prweg6s.streamlit.app/)
-
-<br/>
-
-> Upload any PDF → Ask questions → Generate quizzes & flashcards → Track your progress → Let AI adapt to your weaknesses.
-
-<br/>
-
-[🌐 Live Demo](https://ai-learning-copilot-vknhansxzzrccw6prweg6s.streamlit.app/) • [🚀 Quick Start](#-quick-start) • [✨ Features](#-features) • [🏗️ Architecture](#️-architecture) • [📡 API Reference](#-api-reference) • [🖥️ Screenshots](#️-app-pages) • [🤝 Contributing](#-contributing)
-
-</div>
-
----
-
-## ✨ Features
-
-<table>
-<tr>
-<td width="50%">
-
-### 📄 PDF Upload & Indexing
-Upload any PDF learning material. The system automatically extracts text, chunks it intelligently, and creates **FAISS vector embeddings** using SentenceTransformers — ready for instant semantic search.
-
-</td>
-<td width="50%">
-
-### 💬 RAG-Powered Q&A
-Ask natural language questions directly from your uploaded documents. A **Retrieval-Augmented Generation (RAG)** pipeline fetches the most relevant chunks and passes them to Google Gemma 3 27B via OpenRouter for grounded, context-aware answers.
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 📝 Dynamic Quiz Generation
-Generate **5-question multiple-choice quizzes** on any topic in seconds. Questions are AI-generated with distractors and correct answers, rendered in an interactive form with real-time scoring and answer review.
-
-</td>
-<td width="50%">
-
-### 🗂️ Flashcard Generator
-Create **spaced-repetition-style flashcards** for any topic. Each card has a front (question/term) and back (answer/definition), displayed in a collapsible card deck for quick revision sessions.
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 📈 Progress Tracking
-Every quiz attempt is persisted in **SQLite** with timestamps. The Progress page visualises your accuracy trend over time (line chart) and performance per topic (bar chart), powered by Plotly.
-
-</td>
-<td width="50%">
-
-### 🧠 Adaptive Learning
-The AI analyses your historical quiz data to **detect your weakest topic** and automatically generates a targeted remedial quiz — so you always focus where it matters most.
-
-</td>
-</tr>
-</table>
-
----
-
-## 🏗️ Architecture
-
-```
-┌──────────────────────────────────────────────────────────────────┐
-│                        Streamlit Frontend                        │
-│Dashboard │ Upload │ Q&A │ Quiz │ Flashcards │ Progress │ Adaptive│
-└─────────────────────────┬────────────────────────────────────────┘
-                          │ HTTP (REST)
-┌─────────────────────────▼────────────────────────────────────────┐
-│                    FastAPI Backend (uvicorn)                     │
-│  /health  /upload-pdf  /ask  /generate-quiz  /generate-flashcards│
-│  /submit-quiz  /progress  /weak-topics  /adaptive-quiz           │
-└────┬──────────────┬─────────────┬─────────────────┬──────────────┘
-     │              │             │                 │
-┌────▼────┐  ┌──────▼──────┐  ┌───▼───┐  ┌──────────▼─────────┐
-│  PyMuPDF│  │SentenceXfmrs│  │OpenRtr│  │   SQLite + SQLAlch │
-│PDF Load │  │  + FAISS    │  │Gemma3 │  │ Progress & History │
-│& Chunker│  │Vector Store │  │  LLM  │  │                    │
-└─────────┘  └─────────────┘  └───────┘  └────────────────────┘
+```mermaid
+flowchart LR
+    Student --> UI[Streamlit: eight views]
+    UI -->|HTTP requests| API[FastAPI and Pydantic]
+    API --> PDF[PyMuPDF and recursive splitter]
+    PDF --> Embed[Local MiniLM]
+    Embed --> Store[(SQLite vector and passage records)]
+    Store --> Index[FAISS IndexFlatL2]
+    API --> Retriever[LangChain MMR]
+    Retriever --> Index
+    Retriever --> Prompt[Question and excerpts]
+    Prompt --> Router[OpenRouter / Gemma 3 27B IT]
+    API --> History[(SQLite quiz history)]
 ```
 
-### Module Map
+Upload accepts text-bearing PDFs. The backend archives the file by content hash, preserves its display name and one-based page numbers, and splits each page into chunks of up to 1,000 characters with up to 200 characters of overlap. Re-uploading identical bytes adds zero vectors. Scanned pages require an existing text layer.
 
-| File | Responsibility |
-|------|---------------|
-| `src/main.py` | FastAPI app — all route definitions |
-| `src/config.py` | Pydantic Settings — env variable loading |
-| `src/models.py` | Request/Response Pydantic schemas |
-| `src/pdf_loader.py` | PyMuPDF text extraction + LangChain text splitting |
-| `src/embeddings.py` | SentenceTransformers embedding model initialisation |
-| `src/vector_store.py` | FAISS index build, save, load, and retriever factory |
-| `src/rag.py` | RAG pipeline — retrieval → prompt → OpenRouter LLM → answer |
-| `src/quiz_generator.py` | LLM prompt engineering for JSON quiz output |
-| `src/flashcard_generator.py` | LLM prompt engineering for JSON flashcard output |
-| `src/database.py` | SQLite schema setup via SQLAlchemy |
-| `src/progress.py` | Quiz result persistence, overall accuracy, weak topic detection |
-| `src/adaptive_learning.py` | Adaptive quiz logic — weakest topic → targeted quiz |
-| `streamlit_app.py` | Full 8-page Streamlit frontend |
-
----
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- Python **≥ 3.11**
-- An **[OpenRouter](https://openrouter.ai)** API key (free tier works)
-
-### 1 · Clone the Repository
-
-```bash
-git clone https://github.com/pushkarsingh26/AI-Learning-Copilot.git
-cd AI-Learning-Copilot
+```mermaid
+flowchart LR
+    PDF --> Page[Page text] --> Chunk[Page-local chunks]
+    Chunk --> MiniLM[384-dimensional normalized embeddings]
+    MiniLM --> DB[(Text, metadata, float32 vectors)]
+    DB --> Flat[In-memory FAISS index]
+    Q[Question] --> E[Query embedding] --> Flat
+    Flat --> Ten[Up to ten nearest candidates]
+    Ten --> MMR[Select up to four diverse excerpts]
+    MMR --> Answer[Grounded answer and retrieved page references]
 ```
 
-### 2 · Configure Environment
+FAISS performs exact squared-L2 search. Unit-length vectors give the same nearest-neighbor order as cosine similarity. MMR balances query similarity and similarity to already selected passages with weight 0.5. The model receives excerpts and an instruction to acknowledge insufficient evidence. The returned sources identify retrieved pages. Quiz and flashcard generators also retrieve by topic and validate the model's JSON before returning it.
 
-Create a `.env` file in the project root:
-
-```env
-OPENROUTER_API_KEY=your_openrouter_api_key_here
-DATA_DIR=data
+```mermaid
+flowchart LR
+    Attempt[Streamlit scores selected answers] --> Save[POST /submit-quiz]
+    Save --> SQL[(Topic, score, total, timestamp)]
+    SQL --> Accuracy[Sum of correct answers / sum attempted per topic]
+    Accuracy --> Weak[Report topics below threshold]
+    Accuracy --> Lowest[Select lowest historical accuracy]
+    Lowest --> Context[Retrieve topic passages]
+    Context --> Practice[Generate five revision MCQs]
+    Practice --> Attempt
 ```
 
-> 💡 Get a free API key at [openrouter.ai/keys](https://openrouter.ai/keys). The app uses **Google Gemma 3 27B** which is available on the free tier.
+History is shared by this installation. Dashboard, Upload PDF, Ask Questions, Generate Quiz, Flashcards, Progress Tracking, Weak Topics and Adaptive Learning all use the backend. Pandas and Plotly render progress over time and topic-level accuracy. The adaptive rule uses recorded scores and also works when all topics exceed the weak-topic threshold.
 
-### 3 · Install Dependencies
+## Run locally
 
-**Option A — Using `uv` (recommended, fast):**
+Use Python 3.11 and run from the repository root. In PowerShell:
 
-```bash
-pip install uv
-uv pip install -r requirements.txt
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
-**Option B — Using standard pip:**
+On macOS/Linux, activate with `source .venv/bin/activate` and copy the example with `cp .env.example .env`. Copy it only for a new installation. Set `OPENROUTER_API_KEY` in the local environment or backend `.env`. Model weights download on first embedding use. A cached model supports offline indexing and retrieval. Generation needs provider access.
 
-```bash
-pip install -r requirements.txt
+```shell
+python -m uvicorn src.main:app --host 127.0.0.1 --port 8080
+# In a second terminal with the same environment
+python -m streamlit run streamlit_app.py
 ```
 
-### 4 · Run the Backend API
+Open the UI at `http://localhost:8501`. The backend serves interactive request and response schemas at `http://127.0.0.1:8080/docs`. Streamlit can start a local Uvicorn subprocess when the default loopback API is offline. Set the frontend process variable `API_URL` to use a separately managed backend.
 
-```bash
-uvicorn src.main:app --reload --port 8080
+| Setting | Default | Purpose |
+|---|---|---|
+| OPENROUTER_API_KEY | empty | Backend credential for generation |
+| DATA_DIR | data | Parent for archives, vector records and learning history |
+| UPLOADS_DIR / FAISS_INDEX_DIR / DB_PATH | uploads / faiss_index / learning.db under DATA_DIR | Optional independent path overrides |
+| MAX_UPLOAD_BYTES | 20971520 | Per-file ingest limit |
+| MAX_PDF_PAGES / MAX_TEXT_CHARS | 500 / 2000000 | Page and extracted-text limits |
+| WEAK_THRESHOLD | 70 | Report rounded topic accuracy strictly below this percentage |
+| API_URL | http://127.0.0.1:8080 | Streamlit process environment |
+
+**Existing installations:** if your index contains `index.faiss` and `index.pkl`, set `FAISS_INDEX_DIR=data/faiss_v2`, restart the backend, and upload your original PDFs once. Keep `DB_PATH` pointing at the existing learning database. The new index uses transactional vector records and reconstructs the FAISS index in memory. The application leaves the legacy files in place.
+
+## API reference
+
+Examples use JSON except the multipart upload. GET requests take no body. Request text is trimmed and limited to 4,000 characters. All nine routes are defined in [main.py](src/main.py) with field definitions in [models.py](src/models.py).
+
+| Method and path | Example request body | Successful response |
+|---|---|---|
+| GET /health | — | `{"status":"ok"}` |
+| POST /upload-pdf | multipart field `file=@notes.pdf` | `{message:string,chunks:int}`, new chunks added |
+| POST /ask | `{"question":"What is reinforcement learning?"}` | `{answer:string,sources:string[]}` |
+| POST /generate-quiz | `{"topic":"Learning methods"}` | Five `{question,options:[four strings],answer}` objects |
+| POST /generate-flashcards | `{"topic":"Neural networks"}` | Ten `{front:string,back:string}` objects |
+| POST /submit-quiz | `{"topic":"Learning methods","score":3,"total":5}` | `{"message":"Result Saved!"}` |
+| GET /progress | — | `{overall_accuracy:number,attempts:[{topic,score,total,created_at}]}` |
+| GET /weak-topics | — | Array of `{topic:string,accuracy:number}` |
+| GET /adaptive-quiz | — | `{topic,quiz:[MCQs]}` or `{message:string}` for empty history |
+
+```shell
+curl -F "file=@notes.pdf" http://127.0.0.1:8080/upload-pdf
+curl -H "Content-Type: application/json" -d '{"topic":"Learning methods","score":3,"total":5}' http://127.0.0.1:8080/submit-quiz
+curl http://127.0.0.1:8080/weak-topics
 ```
 
-The FastAPI server starts at **`http://127.0.0.1:8080`**
-Interactive API docs available at **`http://127.0.0.1:8080/docs`**
+Invalid PDFs return 400, oversized uploads 413 and invalid request fields 422. Missing study context or incompatible index state can return 409. Model configuration, provider or output errors return 502. SQLite failures return 503. An empty library returns an upload instruction and an empty source list for Q&A.
 
-### 5 · Run the Streamlit Frontend
+## Verification and deployment
 
-Open a **new terminal** (keep the backend running) and execute:
-
-```bash
-streamlit run streamlit_app.py
+```shell
+python -m unittest discover -s tests -v
+python -m benchmarks.retrieval benchmarks/repeated.json
+python -m benchmarks.cache
+python -m benchmarks.startup
+# Optional real OpenRouter calls using invented course material
+python -m benchmarks.provider
+python -m benchmarks.api
 ```
 
-Your browser will automatically open the Copilot UI. 🎉
+The benchmark expects `data/uploads/your_file.pdf` and `data/uploads/RAG.pdf` plus a cached MiniLM model. The second fixture is the 21-page survey arXiv:2312.10997v5. Compare both SHA-256 hashes with the recorded results. The benchmark creates a fresh temporary index. Ten additional passage-labeled questions gave Hit@4 of 0.80 for both retrieval strategies, with mean reciprocal rank of 0.700 for MMR and 0.683 for similarity. [Inputs and results](benchmarks/current.json) · [Passage labels](benchmarks/passages.json)
 
----
+For a single-user container, build from the project root and mount persistent storage. Make the volume writable by UID 1000. These commands target a host with a running Linux Docker engine.
 
-## 📡 API Reference
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/health` | Backend health check |
-| `POST` | `/upload-pdf` | Upload & index a PDF file |
-| `POST` | `/ask` | Ask a question via RAG |
-| `POST` | `/generate-quiz` | Generate a 5-question MCQ quiz |
-| `POST` | `/generate-flashcards` | Generate a flashcard set |
-| `POST` | `/submit-quiz` | Record a quiz score to SQLite |
-| `GET` | `/progress` | Fetch overall accuracy & attempt history |
-| `GET` | `/weak-topics` | List topics with accuracy below 70% |
-| `GET` | `/adaptive-quiz` | Auto-generate a quiz for your weakest topic |
-
-### Example Requests
-
-**Ask a question (RAG):**
-```bash
-curl -X POST http://localhost:8080/ask \
-  -H "Content-Type: application/json" \
-  -d '{"question": "What is the main idea of chapter 3?"}'
+```shell
+docker build -t ai-learning-copilot .
+docker run --rm -p 127.0.0.1:7860:7860 --env-file .env -e DATA_DIR=/app/data -v copilot-data:/app/data ai-learning-copilot
 ```
 
-**Generate a quiz:**
-```bash
-curl -X POST http://localhost:8080/generate-quiz \
-  -H "Content-Type: application/json" \
-  -d '{"topic": "Photosynthesis"}'
-```
+The image serves Streamlit on port 7860. Its first local session starts FastAPI on loopback. Streamlit hosting also requires backend reachability, a model cache or download access, secrets and persistent storage. The audit verified local application behavior. Hosted backend health and the image build remain unverified.
 
-**Upload a PDF:**
-```bash
-curl -X POST http://localhost:8080/upload-pdf \
-  -F "file=@/path/to/your/document.pdf"
-```
+## Repository guide
 
----
+| Location | Contents |
+|---|---|
+| `src/main.py`, `models.py`, `config.py` | HTTP routes, schemas and settings |
+| `src/pdf_loader.py`, `embeddings.py`, `vector_store.py` | Extraction, embeddings, persistent records and search |
+| `src/rag.py`, `study_items.py`, `quiz_generator.py`, `flashcard_generator.py` | Provider, prompts and output validation |
+| `src/database.py`, `progress.py`, `adaptive_learning.py` | Learning history, reporting and topic selection |
+| `streamlit_app.py`, `assets/` | UI and project banner |
+| `tests/`, `benchmarks/` | Isolated regression suite, evaluation inputs and results |
+| `notebooks/`, `data/` | Historical experiments, sample material and local state |
+| `pyproject.toml`, `uv.lock`, `requirements.txt` | Direct runtime dependencies, resolved lock and pip export |
 
-## 🖥️ App Pages
+## Limits and future work
 
-| Page | Description |
-|------|-------------|
-| 📊 **Dashboard** | API status, total quiz attempts, overall accuracy, weak topic alerts |
-| 📄 **Upload PDF** | Drag-and-drop PDF uploader with chunk count feedback |
-| 💬 **Ask Questions** | RAG-powered Q&A with source document references |
-| 📝 **Generate Quiz** | Topic-based MCQ quiz with interactive form and score review |
-| 🗂️ **Flashcards** | Collapsible flashcard deck for spaced repetition |
-| 📈 **Progress Tracking** | Accuracy trend line chart + per-topic bar chart (Plotly) |
-| 🔍 **Weak Topics** | Visual progress bars for topics below 70% accuracy |
-| 🧠 **Adaptive Learning** | One-click adaptive quiz targeting your worst-performing topic |
+Run this version for a single trusted learner. Clients share documents and scores, the API trusts submitted totals, and generation sends selected excerpts to OpenRouter. File limits and separate prompt instructions reduce risk but leave PDF decompression, indirect prompt injection and unsupported model statements possible. SQLite serializes writers and exact search holds the corpus in RAM. Priorities for a shared service are per-user authorization and storage, server-side grading, bounded ingestion workers, and broader independently labeled evaluations. OCR would extend coverage to scanned material.
 
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| **Frontend** | Streamlit 1.58+, Plotly, Pandas |
-| **Backend** | FastAPI 0.136+, Uvicorn, Pydantic v2 |
-| **LLM** | Google Gemma 3 27B via OpenRouter (LangChain-OpenAI) |
-| **Embeddings** | SentenceTransformers (`all-MiniLM-L6-v2`) |
-| **Vector Store** | FAISS (CPU) |
-| **PDF Processing** | PyMuPDF + LangChain Text Splitters |
-| **Database** | SQLite via SQLAlchemy 2.0 |
-| **LLM Orchestration** | LangChain 1.3, LangGraph 1.2 |
-| **Config** | Pydantic-Settings, python-dotenv |
-| **Notebooks** | JupyterLab (RAG pipeline & quiz prototyping) |
-
----
-
-## 📁 Project Structure
-
-```
-AI-Learning-Copilot/
-├── 📂 assets/               # Static assets (banner, screenshots)
-├── 📂 data/                 # Uploaded PDFs & FAISS index storage
-├── 📂 notebooks/            # Jupyter notebooks for prototyping
-│   ├── rag_pipeline.ipynb
-│   └── quiz_flashcards.ipynb
-├── 📂 src/                  # Core application modules
-│   ├── main.py              # FastAPI routes
-│   ├── config.py            # Environment config
-│   ├── models.py            # Pydantic schemas
-│   ├── database.py          # SQLite setup
-│   ├── pdf_loader.py        # PDF text extraction
-│   ├── embeddings.py        # Embedding model
-│   ├── vector_store.py      # FAISS operations
-│   ├── rag.py               # RAG Q&A pipeline
-│   ├── quiz_generator.py    # Quiz generation
-│   ├── flashcard_generator.py # Flashcard generation
-│   ├── progress.py          # Progress tracking
-│   └── adaptive_learning.py # Adaptive quiz logic
-├── streamlit_app.py         # Streamlit frontend (8 pages)
-├── pyproject.toml           # Project metadata & dependencies
-├── requirements.txt         # Pinned dependency list
-├── .env                     # Local environment variables (git-ignored)
-└── .gitignore
-```
-
----
-
-## 🔧 Configuration
-
-All settings are managed via environment variables (loaded through Pydantic Settings):
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `OPENROUTER_API_KEY` | — | **Required.** Your OpenRouter API key |
-| `DATA_DIR` | `data` | Directory for uploaded PDFs & FAISS index |
-
----
-
-## 🧪 Development
-
-### Running Notebooks
-
-The `notebooks/` directory contains exploratory Jupyter notebooks for prototyping the RAG pipeline and quiz/flashcard generators:
-
-```bash
-jupyter lab notebooks/
-```
-
-### Health Check
-
-```bash
-curl http://localhost:8080/health
-# → {"status": "ok"}
-```
-
-### Interactive API Docs
-
-Once the backend is running, visit:
-- **Swagger UI**: `http://127.0.0.1:8080/docs`
-- **ReDoc**: `http://127.0.0.1:8080/redoc`
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how to get started:
-
-1. **Fork** the repository
-2. **Create** a feature branch: `git checkout -b feature/amazing-feature`
-3. **Commit** your changes: `git commit -m 'feat: add amazing feature'`
-4. **Push** to your branch: `git push origin feature/amazing-feature`
-5. **Open** a Pull Request
-
----
-
-## 👤 Author
-
-**Pushkar Chhokar**
-- 🐙 [@pushkarsingh26](https://github.com/pushkarsingh26)
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-
-Made with ❤️ and a lot of ☕ by **Pushkar Chhokar**
-
-⭐ Star this repo if you find it useful!
-
-</div>
+**Author:** Pushkar Chhokar · **License:** [MIT](LICENSE).
